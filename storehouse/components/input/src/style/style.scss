@@ -1,0 +1,206 @@
+@use "sass:map";
+
+// === 基础变量 ===
+$input-padding-y: 0.5rem;
+$input-padding-x: 0.75rem;
+$input-border-radius: 0.5rem;
+$input-font-size: 1rem;
+
+$color-border: #d1d5db;
+$color-bg: #fff;
+$color-text: #111827;
+$color-placeholder: #9ca3af;
+
+$color-ring: #3b82f6; // focus
+$color-disabled-bg: #f9fafb;
+$color-disabled-border: #e5e7eb;
+$color-error: #ef4444;
+$color-success: #10b981;
+$color-warning: #f59e0b;
+
+
+
+.icon-toggle-enter-active,
+.icon-toggle-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+}
+
+.icon-toggle-enter-from,
+.icon-toggle-leave-to {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+// === 组件样式 ===
+.agar-input {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  border: 1px solid $color-border;
+  border-radius: $input-border-radius;
+  background-color: $color-bg;
+  padding: 0;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  // ✅ 聚焦时动画
+  &:focus-within {
+    transform: scale(1.01);
+    box-shadow: 0 0 0 3px rgba($color-ring, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  &--size-medium {
+    height: 2.5rem;
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  &--round {
+    border-radius: 9999px;
+  }
+
+  &.is-disabled {
+    background-color: $color-disabled-bg;
+    border-color: $color-disabled-border;
+    cursor: not-allowed;
+
+    input {
+      background-color: transparent;
+      cursor: not-allowed;
+      color: #9ca3af;
+    }
+  }
+
+  &.is-success {
+    border-color: $color-success;
+    &:focus-within {
+      box-shadow: 0 0 0 3px rgba($color-success, 0.2);
+    }
+  }
+
+  &.is-error {
+    border-color: $color-error;
+    &:focus-within {
+      box-shadow: 0 0 0 3px rgba($color-error, 0.2);
+    }
+  }
+
+  &.is-warning {
+    border-color: $color-warning;
+    &:focus-within {
+      box-shadow: 0 0 0 3px rgba($color-warning, 0.2);
+    }
+  }
+
+  &.is-loading {
+    cursor: wait;
+  }
+
+  .agar-input__prefix,
+  .agar-input__suffix {
+    padding: 0 $input-padding-x;
+    color: $color-placeholder;
+    display: flex;
+    align-items: center;
+  }
+
+  // ✅ 清除按钮动画
+  .agar-input__clear {
+    cursor: pointer;
+    color: $color-placeholder;
+    padding: 0 $input-padding-x;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      color: $color-error;
+      transform: scale(1.2);
+    }
+  }
+
+  // ✅ 密码切换按钮动画
+  .agar-input__toggle {
+    cursor: pointer;
+    color: $color-placeholder;
+    padding: 0 $input-padding-x;
+    display: flex;
+    align-items: center;
+
+    svg {
+      transition: transform 0.3s ease, color 0.2s ease;
+    }
+
+    &:hover {
+      color: $color-ring;
+
+      svg {
+        transform: rotate(15deg);
+      }
+    }
+  }
+
+  .agar-input__inner {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: $input-font-size;
+    padding: $input-padding-y $input-padding-x;
+    background: transparent;
+    color: $color-text;
+    width: 100%;
+
+    &::placeholder {
+      color: $color-placeholder;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  // ✅ 加载中动画
+  .spinner {
+    width: 1rem;
+    height: 1rem;
+    animation: spin 1s linear infinite;
+
+    .path {
+      stroke: $color-ring;
+      stroke-linecap: round;
+    }
+  }
+}
+
+// === 动画：loading spinner ===
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// === 动画：密码图标切换过渡 ===
+.icon-toggle-enter-active,
+.icon-toggle-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+}
+
+.icon-toggle-enter-from,
+.icon-toggle-leave-to {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+// === 可选：输入框初次进入动画（用于 transition name="input-fade"） ===
+.input-fade-enter-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.input-fade-enter-from {
+  opacity: 0;
+  transform: translateY(-8px);
+}
