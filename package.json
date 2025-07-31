@@ -13,6 +13,7 @@
   "dependencies": {
     "@agar-ui/components": "workspace:*",
     "@agar-ui/hooks": "workspace:*",
+    "@agar-ui/theme": "workspace:*",
     "@agar-ui/utils": "workspace:*"
   }
 }

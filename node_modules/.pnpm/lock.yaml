@@ -14,6 +14,9 @@ importers:
       '@agar-ui/hooks':
         specifier: workspace:*
         version: link:storehouse/hooks
+      '@agar-ui/theme':
+        specifier: workspace:*
+        version: link:storehouse/theme
       '@agar-ui/utils':
         specifier: workspace:*
         version: link:storehouse/utils
@@ -36,6 +39,8 @@ importers:
   storehouse/hook: {}
 
   storehouse/hooks: {}
+
+  storehouse/theme: {}
 
   storehouse/utils: {}
 
