@@ -1,0 +1,46 @@
+{
+  "name": "@agarwoodchen/agar-ui",
+  "version": "1.0.2",
+  "description": "A Vue 3 UI component library.",
+  "main": "dist/agar-ui.umd.cjs",
+  "module": "dist/agar-ui.es.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/agar-ui.es.js",
+      "require": "./dist/agar-ui.umd.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "components",
+    "hooks",
+    "utils",
+    "theme"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "prepublishOnly": "pnpm build"
+  },
+  "keywords": [
+    "vue",
+    "component",
+    "ui",
+    "vue3"
+  ],
+  "author": "agarwoodchen",
+  "license": "MIT",
+  "peerDependencies": {
+    "vue": "^3.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "rollup": "^4.0.0",
+    "vite": "^5.4.19"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

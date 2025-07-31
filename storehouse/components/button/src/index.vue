@@ -70,4 +70,6 @@ const classes = [
 ];
 </script>
 
-<style></style>
+<style lang="scss">
+@use "./style/style.scss";
+</style>
