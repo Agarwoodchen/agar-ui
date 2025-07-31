@@ -1,14 +1,27 @@
 <template>
-  <button
-    :class="[
-      ns.b(),
-      ns.modifierName('size', size),
-      ns.modifierName('type', type),
-      ns.isName('disabled', disabled),
-      ns.isName('loading', loading),
-    ]"
-  >
-    <span :class="[ns.b('text')]">this is a button</span>
+  <button :class="classes" :disabled="disabled || loading" @click="handleClick">
+    <span v-if="loading" class="agar-button__loading">
+      <slot name="loading">
+        <svg class="spinner" viewBox="0 0 50 50">
+          <circle
+            class="path"
+            cx="25"
+            cy="25"
+            r="20"
+            fill="none"
+            stroke-width="5"
+          />
+        </svg>
+      </slot>
+    </span>
+
+    <span v-else-if="$slots.icon" class="agar-button__icon">
+      <slot name="icon" />
+    </span>
+
+    <span v-if="!circle" class="agar-button__text">
+      <slot></slot>
+    </span>
   </button>
 </template>
 
@@ -20,34 +33,41 @@ export default {
 
 <script setup>
 import { useNamespace } from "@agar-ui/hooks";
-// const ns = useNamespace("button");
 
 const props = defineProps({
-  size: {
-    type: String,
-    default: "medium",
-  },
-  type: {
-    type: String,
-    default: "default",
-  },
+  size: { type: String, default: "medium" },
+  type: { type: String, default: "default" },
   disabled: Boolean,
   loading: Boolean,
+  round: Boolean,
+  circle: Boolean,
+  block: Boolean,
+  text: Boolean,
+  link: Boolean,
+  border: Boolean,
 });
+
+const emit = defineEmits(["click"]);
+const handleClick = (e) => {
+  if (props.disabled || props.loading) return;
+  emit("click", e);
+};
+
 const ns = useNamespace("button");
 
-const classes = ns.toClass({
-  m: props.type, // block modifier，如 primary、danger
-  is: {
-    disabled: props.disabled,
-    loading: props.loading,
-  },
-  modifier: {
-    size: props.size, // eg: size: 'large' → agar-button--size-large
-  },
-});
-// console.log("🚀 ~ ns:", ns);
-// console.log("🚀 ~ ns:", ns.b(), ns.e("icon"));
+const classes = [
+  ns.b(),
+  ns.modifierName("size", props.size),
+  ns.modifierName("type", props.type),
+  ns.isName("disabled", props.disabled),
+  ns.isName("loading", props.loading),
+  ns.isName("round", props.round),
+  ns.isName("circle", props.circle),
+  ns.isName("block", props.block),
+  ns.isName("text", props.text),
+  ns.isName("link", props.link),
+  ns.isName("border", props.border),
+];
 </script>
 
 <style></style>
