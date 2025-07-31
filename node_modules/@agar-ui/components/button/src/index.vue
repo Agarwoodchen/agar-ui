@@ -3,6 +3,7 @@
     :class="[
       ns.b(),
       ns.modifierName('size', size),
+      ns.modifierName('type', type),
       ns.isName('disabled', disabled),
       ns.isName('loading', loading),
     ]"

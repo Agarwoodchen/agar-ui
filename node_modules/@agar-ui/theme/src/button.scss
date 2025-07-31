@@ -1,3 +1,93 @@
+// .agar-button {
+//     background-color: #f4f4f4;
+//     height: 36px;
+//     min-width: 80px;
+//     padding: 0 16px;
+//     box-sizing: border-box; // 忽略padding和border
+//     display: inline-flex;
+//     align-items: center;
+//     justify-content: center;
+//     border-radius: 8px;
+//     // 把border拆解出来是因为后面会有虚线边框按钮
+//     border-width: 2px;
+//     border-color: #727272;
+//     border-style: solid;
+//     font-size: 16px;
+//     color: #484848;
+//     cursor: pointer;
+//     span {
+//         line-height: 1;
+//     }
+// }
 .agar-button {
-    background-color:red;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+
+  &--type {
+    &-primary {
+      background-color: #409EFF;
+      border-color: #409EFF;
+      color: #fff;
+
+      &:hover {
+        background-color: #66b1ff;
+        border-color: #66b1ff;
+      }
+    }
+
+    &-success {
+      background-color: #67C23A;
+      border-color: #67C23A;
+      color: #fff;
+
+      &:hover {
+        background-color: #85ce61;
+        border-color: #85ce61;
+      }
+    }
+
+    &-warning {
+      background-color: #E6A23C;
+      border-color: #E6A23C;
+      color: #fff;
+
+      &:hover {
+        background-color: #ebb563;
+        border-color: #ebb563;
+      }
+    }
+
+    &-danger,
+    &-error {
+      background-color: #F56C6C;
+      border-color: #F56C6C;
+      color: #fff;
+
+      &:hover {
+        background-color: #f78989;
+        border-color: #f78989;
+      }
+    }
+
+    &-info {
+      background-color: #909399;
+      border-color: #909399;
+      color: #fff;
+
+      &:hover {
+        background-color: #a6a9ad;
+        border-color: #a6a9ad;
+      }
+    }
+
+    &-secondary {
+      background-color: #e0e0e0;
+      border-color: #dcdfe6;
+      color: #303133;
+
+      &:hover {
+        background-color: #e5e5e5;
+        border-color: #dcdfe6;
+      }
+    }
+  }
 }
