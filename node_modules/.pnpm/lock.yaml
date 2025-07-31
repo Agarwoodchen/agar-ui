@@ -13,7 +13,7 @@ importers:
         version: link:storehouse/components
       '@agar-ui/hooks':
         specifier: workspace:*
-        version: link:storehouse/hook
+        version: link:storehouse/hooks
       '@agar-ui/utils':
         specifier: workspace:*
         version: link:storehouse/utils
@@ -34,6 +34,8 @@ importers:
   storehouse/components: {}
 
   storehouse/hook: {}
+
+  storehouse/hooks: {}
 
   storehouse/utils: {}
 

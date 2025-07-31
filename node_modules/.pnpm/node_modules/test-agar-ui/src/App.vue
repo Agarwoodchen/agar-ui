@@ -5,7 +5,7 @@ import HelloWorld from "./components/HelloWorld.vue";
 <template>
   <HelloWorld msg="Vite + Vue" />
   <div class="">
-    <agar-button />
+    <agar-button size="large" disabled loading />
   </div>
 </template>
 
