@@ -1,6 +1,6 @@
 {
   "name": "@agarwoodchen/agar-ui",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "description": "A Vue 3 UI component library.",
   "main": "dist/agar-ui.umd.cjs",
   "module": "dist/agar-ui.es.js",
